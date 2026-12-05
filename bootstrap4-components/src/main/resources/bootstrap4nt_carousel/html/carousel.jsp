@@ -75,7 +75,7 @@
 <fmt:message key="bootstrap4nt_carousel.label" var="carouselLabel"/>
 <fmt:message key="bootstrap4nt_carousel.pause" var="pauseLabel"/>
 <fmt:message key="bootstrap4nt_carousel.play" var="playLabel"/>
-<div id="carousel_${currentNode.identifier}" class="carousel${renderContext.editMode?'edit':' '} slide${carouselClass}" ${options}
+<div id="carousel_${currentNode.identifier}" class="carousel${renderContext.editMode?'edit':' '} slide${fn:escapeXml(carouselClass)}" ${options}
      aria-label="${fn:escapeXml(carouselLabel)}" aria-roledescription="carousel">
     <%-- Indicators --%>
     <c:if test="${useIndicators && ! renderContext.editMode}">

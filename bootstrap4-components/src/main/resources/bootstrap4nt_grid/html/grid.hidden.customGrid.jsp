@@ -53,7 +53,7 @@
 <c:choose>
     <c:when test="${not empty columns}">
         <c:forTokens items="${columns}" delims="," varStatus="status" var="col">
-            <div class="${fn:trim(col)}">${displayAbsoluteArea}
+            <div class="${fn:escapeXml(fn:trim(col))}">${displayAbsoluteArea}
                 <c:if test="${! empty listLimit}"></c:if>
                 <template:area path="${colNamePrefix}col${status.index}"
                                areaAsSubNode="true" moduleType="${moduleType}" level="${level}" listLimit="${listLimit}" />

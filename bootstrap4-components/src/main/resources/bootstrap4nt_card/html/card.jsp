@@ -54,7 +54,7 @@
 </c:if>
 
 
-<div class="${cssClass}${textAlign}${backgroundColor}${textColor}${borderColor}">
+<div class="${fn:escapeXml(cssClass)}${fn:escapeXml(textAlign)}${fn:escapeXml(backgroundColor)}${fn:escapeXml(textColor)}${fn:escapeXml(borderColor)}">
     <c:if test="${! empty imageNode}">
         <template:include view="image">
             <template:param name="class" value="card-img-top"/>
@@ -67,7 +67,7 @@
         </c:if>
         <${safeHeaderSize} class="card-header">${fn:escapeXml(title)}</${safeHeaderSize}>
     </c:if>
-    <div class="${cardBodyCssClass}">
+    <div class="${fn:escapeXml(cardBodyCssClass)}">
         <c:forEach items="${jcr:getChildrenOfType(currentNode, 'jmix:droppableContent')}" var="droppableContent">
             <c:if test="${droppableContent.name ne 'cardFooter'}">
                 <template:module node="${droppableContent}" editable="true"/>

@@ -17,6 +17,12 @@
         <function-signature>java.lang.String replaceAll(java.lang.String, java.lang.String, java.lang.String)</function-signature>
     </function>
 
+    <function>
+        <name>isWebLink</name>
+        <function-class>org.jahia.modules.bootstrap4.Functions</function-class>
+        <function-signature>boolean isWebLink(java.lang.String)</function-signature>
+    </function>
+
     <tag>
         <description>Generates a link to switch to the specified language</description>
         <name>switchToLanguageLink</name>

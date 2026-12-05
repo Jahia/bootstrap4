@@ -81,7 +81,7 @@
         <c:set var="rootNode" value="${renderContext.site.home}"/>
     </c:otherwise>
 </c:choose>
-<nav class="${navClass}">
+<nav class="${fn:escapeXml(navClass)}">
     <c:if test="${addContainerWithinTheNavbar}">
         <div class="container">
     </c:if>
@@ -108,9 +108,9 @@
             <c:choose>
                 <c:when test="${! empty brandImageMobile}">
                     <c:url var="brandImageMobileeUrl" value="${brandImageMobile.url}" context="/"/>
-                    <img src="${brandImageUrl}" class="align-top d-none d-${expand}-inline-block"
+                    <img src="${brandImageUrl}" class="align-top d-none d-${fn:escapeXml(expand)}-inline-block"
                          alt="${! empty brandText ? '' : fn:escapeXml(brandAltDefault)}"<c:if test="${! empty brandText}"> aria-hidden="true"</c:if>>
-                    <img src="${brandImageMobileeUrl}" class="align-top d-inline-block d-${expand}-none"
+                    <img src="${brandImageMobileeUrl}" class="align-top d-inline-block d-${fn:escapeXml(expand)}-none"
                          alt=""<c:if test="${! empty brandText}"> aria-hidden="true"</c:if>>
                 </c:when>
                 <c:otherwise>
@@ -123,13 +123,13 @@
         ${fn:escapeXml(brandText)}
     </a>
 
-    <button class="${buttonClass}" type="button" data-toggle="collapse"
+    <button class="${fn:escapeXml(buttonClass)}" type="button" data-toggle="collapse"
             data-target="#navbar-${currentNode.identifier}" aria-controls="navbar-${currentNode.identifier}"
             aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="${divClass}" id="navbar-${currentNode.identifier}">
+    <div class="${fn:escapeXml(divClass)}" id="navbar-${currentNode.identifier}">
         <template:include view="basenav"/>
         <c:if test="${addLoginButton}">
             <template:include view="hidden.login"/>

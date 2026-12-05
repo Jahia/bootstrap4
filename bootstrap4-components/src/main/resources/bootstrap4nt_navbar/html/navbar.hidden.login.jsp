@@ -13,7 +13,7 @@
 </c:if>
 <c:choose>
     <c:when test="${renderContext.loggedIn}">
-        <ul class="${loginMenuULClass}">
+        <ul class="${fn:escapeXml(loginMenuULClass)}">
             <li class="nav-item dropdown">
                 <a class="nav-item nav-link dropdown-toggle mr-md-2" href="#" id="${currentNode.identifier}"
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -49,7 +49,7 @@
         </ul>
     </c:when>
     <c:otherwise>
-        <ul class="${loginMenuULClass}">
+        <ul class="${fn:escapeXml(loginMenuULClass)}">
             <li class="nav-item">
                 <a class="nav-link p-2 login" href="${url.login}" >
                     <fmt:message key="bootstrap4mix_customBaseNavbar.label.login"/>

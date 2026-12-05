@@ -36,7 +36,7 @@
     <c:when test="${fn:length(pageNodes) > 1}">
         <fmt:message key="bootstrap4nt_breadcrumb" var="breadcrumb"/>
         <nav aria-label="${fn:escapeXml(breadcrumb)}">
-        <ol class="breadcrumb ${cssClass}">
+        <ol class="breadcrumb ${fn:escapeXml(cssClass)}">
             <c:forEach items="${functions:reverse(pageNodes)}" var="pageNode" varStatus="status">
                 <c:choose>
                     <c:when test="${jcr:findDisplayableNode(pageNode, renderContext) ne pageNode}">
