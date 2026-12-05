@@ -53,7 +53,7 @@
 <c:set var="level1Pages" value="${jcr:getChildrenOfType(rootNode, 'jmix:navMenuItem')}"/>
 <c:set var="hasLevel1Pages" value="${fn:length(level1Pages) > 0}"/>
 <c:if test="${hasLevel1Pages}">
-    <ul class="${ulClass}">
+    <ul class="${fn:escapeXml(ulClass)}">
         <c:forEach items="${level1Pages}" var="level1Page" varStatus="status">
             <c:set var="displayLevel1Page" value="true"/>
             <c:if test="${!empty level1Page.properties['j:displayInMenuName']}">

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="jcr" uri="http://www.jahia.org/tags/jcr" %>
 <%@ taglib prefix="template" uri="http://www.jahia.org/tags/templateLib" %>
 <template:addResources type="css" resources="bootstrap.min.css"/>
@@ -13,6 +14,6 @@
         <c:if test="${jcr:isNodeType(currentNode, 'bootstrap4mix:figureAdvancedSettings')}">
             <c:set var="captionAlignment" value="${' '}${currentNode.properties.captionAlignment.string}"/>
         </c:if>
-        <figcaption class="figure-caption${captionAlignment}">${caption}</figcaption>
+        <figcaption class="figure-caption${fn:escapeXml(captionAlignment)}">${fn:escapeXml(caption)}</figcaption>
     </c:if>
 </figure>

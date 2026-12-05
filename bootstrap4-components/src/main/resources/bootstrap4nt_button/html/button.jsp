@@ -4,6 +4,7 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="jcr" uri="http://www.jahia.org/tags/jcr" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="b4" uri="http://www.jahia.org/b4" %>
 <%--@elvariable id="currentNode" type="org.jahia.services.content.JCRNodeWrapper"--%>
 
 <template:addResources type="css" resources="bootstrap.min.css"/>
@@ -72,19 +73,22 @@
                 </c:if>
             </c:otherwise>
         </c:choose>
-        <a href="${linkUrl}" class="${buttonClass}" role="button" ${aria} id="button_${currentNode.identifier}">${title}</a>
+        <a href="${fn:escapeXml(linkUrl)}" class="${fn:escapeXml(buttonClass)}" role="button" ${aria} id="button_${currentNode.identifier}">${fn:escapeXml(title)}</a>
     </c:when>
     <c:when test="${buttonType eq 'externalLink'}">
-        <c:url var="linkUrl" value="${currentNode.properties.externalLink.string}"/>
+        <c:set var="externalLink" value="${currentNode.properties.externalLink.string}"/>
+        <c:if test="${b4:isWebLink(externalLink)}">
+            <c:url var="linkUrl" value="${externalLink}"/>
+        </c:if>
         <c:if test="${empty title}">
             <fmt:message key="bootstrap4nt_button.readMore" var="title"/>
         </c:if>
-        <c:if test="${(empty linkUrl or linkUrl eq 'http://') && renderContext.editMode}">
+        <c:if test="${(empty linkUrl or linkUrl eq '#' or linkUrl eq 'http://') && renderContext.editMode}">
             <span class="badge badge-warning">
                 <fmt:message key="bootstrap4nt_button.noUrl"/>
             </span>
         </c:if>
-        <a href="${linkUrl}" class="${buttonClass}" role="button" ${aria} id="button_${currentNode.identifier}">${title}</a>
+        <a href="${fn:escapeXml(linkUrl)}" class="${fn:escapeXml(buttonClass)}" role="button" ${aria} id="button_${currentNode.identifier}">${fn:escapeXml(title)}</a>
     </c:when>
     <c:when test="${buttonType eq 'modal'}">
         <c:set var="modalSize" value=" modal-${currentNode.properties.modalSize.string}"/>
@@ -99,8 +103,8 @@
         <c:if test="${empty closeText}">
             <fmt:message key="bootstrap4nt_button.close" var="closeText"/>
         </c:if>
-        <button type="button" class="${buttonClass}" ${aria} data-toggle="modal" data-target="#modal-${currentNode.identifier}" id="button_${currentNode.identifier}">
-            ${title}
+        <button type="button" class="${fn:escapeXml(buttonClass)}" ${aria} data-toggle="modal" data-target="#modal-${currentNode.identifier}" id="button_${currentNode.identifier}">
+            ${fn:escapeXml(title)}
         </button>
         <div class="modal fade" id="modal-${currentNode.identifier}" tabindex="-1"
              role="dialog"
@@ -111,7 +115,7 @@
                 <div class="modal-content">
                     <c:if test="${not empty modalTitle}">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="modalLabel_${currentNode.identifier}">${modalTitle}</h5>
+                            <h5 class="modal-title" id="modalLabel_${currentNode.identifier}">${fn:escapeXml(modalTitle)}</h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
@@ -126,7 +130,7 @@
                         </c:if>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-${style}" data-dismiss="modal">${closeText}</button>
+                        <button type="button" class="btn btn-${style}" data-dismiss="modal">${fn:escapeXml(closeText)}</button>
                     </div>
                 </div>
             </div>
@@ -136,7 +140,7 @@
         <c:if test="${empty title}">
             <fmt:message key="bootstrap4nt_button.readMore" var="title"/>
         </c:if>
-        <a href="#collapse-${currentNode.identifier}" class="${buttonClass}" ${aria} data-toggle="collapse" aria-expanded="false" aria-controls="collapse-${currentNode.identifier}" id="button_${currentNode.identifier}">${title}</a>
+        <a href="#collapse-${currentNode.identifier}" class="${fn:escapeXml(buttonClass)}" ${aria} data-toggle="collapse" aria-expanded="false" aria-controls="collapse-${currentNode.identifier}" id="button_${currentNode.identifier}">${fn:escapeXml(title)}</a>
         <div class="collapse" id="collapse-${currentNode.identifier}">
             <c:forEach items="${jcr:getChildrenOfType(currentNode, 'jmix:droppableContent')}" var="droppableContent">
                 <template:module node="${droppableContent}" editable="true"/>
@@ -159,7 +163,7 @@
         <c:if test="${! empty popoverContent}">
             <c:set var="pContent"> data-content="${fn:escapeXml(popoverContent)}"</c:set>
         </c:if>
-        <button type="button" class="${buttonClass}" ${aria} data-toggle="popover" ${pTitle} ${pContent} data-container="body" data-placement="${direction}" data-trigger="focus" id="button_${currentNode.identifier}">${title}</button>
+        <button type="button" class="${fn:escapeXml(buttonClass)}" ${aria} data-toggle="popover" ${pTitle} ${pContent} data-container="body" data-placement="${direction}" data-trigger="focus" id="button_${currentNode.identifier}">${fn:escapeXml(title)}</button>
         <template:addResources type="inline">
             <script>
                 $(function () {

@@ -53,7 +53,7 @@
             <fmt:param value="${empty slideIndex ? '' : slideIndex}"/>
             <fmt:param value="${empty totalSlides ? '' : totalSlides}"/>
         </fmt:message>
-        <div class="carousel-item${currentStatus}${carouselItemClass}"
+        <div class="carousel-item${currentStatus}${fn:escapeXml(carouselItemClass)}"
              role="group"
              <c:if test="${! empty slideIndex}">aria-label="${fn:escapeXml(slideLabelText)}"</c:if>>
             <c:if test="${! empty imageNode}">
