@@ -1,0 +1,13 @@
+# Dependencies of bootstrap4-core and bootstrap4-components (Jahia-Depends: default, jquery, popperjs, skins).
+# The modules under test come from ./artifacts, deployed by ci.build after this script.
+- installOrUpgradeBundle:
+      - 'mvn:org.jahia.modules/jquery/8.2.0'
+      - 'mvn:org.jahia.modules/popperjs/1.16.1'
+      - 'mvn:org.jahia.modules/skins/8.2.0'
+  autoStart: true
+  uninstallPreviousVersion: true
+
+# A minimal template set: one page template ("empty") with a "pagecontent" area, so the specs can drop
+# any component on a page. Same jar as in the bootstrap-icons and animate harnesses.
+- installOrUpgradeBundle: 'empty-templates-1.0.0.jar'
+  autoStart: true
